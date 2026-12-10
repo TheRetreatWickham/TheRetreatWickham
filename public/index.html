@@ -151,6 +151,267 @@
             </ul>
         </section>
 
+        <!-- ── Christmas opening hours 2026 (auto-hides from 1 Jan 2027) ── -->
+        <style>
+            .xmas-hours {
+                position: relative;
+                overflow: hidden;
+                max-width: var(--max);
+                margin: 4rem auto;
+                padding: 3.5rem var(--gutter) 3rem;
+                border-radius: 16px;
+                background: linear-gradient(160deg, #003a57 0%, #005782 55%, #0a4a6b 100%);
+                color: #f5ede2;
+                text-align: center;
+                box-shadow: 0 10px 30px rgba(0, 40, 60, .25);
+            }
+
+            @media (min-width: 1250px) {
+                .xmas-hours { padding-left: 3rem; padding-right: 3rem; }
+            }
+
+            /* gentle falling snow */
+            .xmas-hours::before,
+            .xmas-hours::after {
+                content: '';
+                position: absolute;
+                inset: -200px 0 0 0;
+                pointer-events: none;
+                background-image:
+                    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, .7), transparent),
+                    radial-gradient(2px 2px at 90px 120px, rgba(255, 255, 255, .5), transparent),
+                    radial-gradient(3px 3px at 160px 60px, rgba(255, 255, 255, .45), transparent),
+                    radial-gradient(2px 2px at 230px 170px, rgba(255, 255, 255, .6), transparent),
+                    radial-gradient(1.5px 1.5px at 300px 90px, rgba(255, 255, 255, .7), transparent);
+                background-size: 320px 200px;
+                animation: xmas-snow 14s linear infinite;
+            }
+
+            .xmas-hours::after {
+                background-size: 220px 160px;
+                opacity: .6;
+                animation-duration: 22s;
+            }
+
+            @keyframes xmas-snow {
+                from { transform: translateY(0); }
+                to   { transform: translateY(200px); }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .xmas-hours::before,
+                .xmas-hours::after { animation: none; }
+            }
+
+            .xmas-hours > * { position: relative; z-index: 1; }
+
+            .xmas-hours__eyebrow {
+                display: inline-flex;
+                align-items: center;
+                gap: .6em;
+                font-family: var(--font-sans);
+                font-size: .7rem;
+                font-weight: 600;
+                letter-spacing: .18em;
+                text-transform: uppercase;
+                color: var(--gold);
+                border: 1px solid var(--gold);
+                padding: .35em 1em;
+                border-radius: 2px;
+                margin-bottom: 1.1rem;
+            }
+
+            .xmas-hours h2 {
+                font-family: var(--font-serif);
+                font-size: clamp(2rem, 4.5vw, 3rem);
+                font-weight: 700;
+                color: #fff;
+                margin: 0 0 .5rem;
+                line-height: 1.1;
+            }
+
+            .xmas-hours__sub {
+                color: #d9e6ef;
+                font-size: 1rem;
+                line-height: 1.6;
+                margin: 0 auto 2.25rem;
+                max-width: 520px;
+            }
+
+            .xmas-hours__grid {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: grid;
+                grid-template-columns: repeat(7, 1fr);
+                gap: .75rem;
+            }
+
+            .xmas-hours__day {
+                background: rgba(255, 255, 255, .07);
+                border: 1px solid rgba(199, 164, 80, .45);
+                border-radius: 10px;
+                padding: 1.1rem .5rem 1rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: .2rem;
+                transition: transform .2s, background .2s;
+            }
+
+            .xmas-hours__day:hover {
+                transform: translateY(-3px);
+                background: rgba(255, 255, 255, .12);
+            }
+
+            .xmas-hours__dow {
+                font-family: var(--font-sans);
+                font-size: .7rem;
+                font-weight: 600;
+                letter-spacing: .14em;
+                text-transform: uppercase;
+                color: var(--gold);
+            }
+
+            .xmas-hours__date {
+                font-family: var(--font-serif);
+                font-size: 1.9rem;
+                font-weight: 700;
+                color: #fff;
+                line-height: 1.1;
+            }
+
+            .xmas-hours__month {
+                font-size: .75rem;
+                color: #c9d9e4;
+                margin-bottom: .4rem;
+            }
+
+            .xmas-hours__time {
+                font-family: var(--font-sans);
+                font-size: .85rem;
+                font-weight: 600;
+                color: #f5ede2;
+                white-space: nowrap;
+            }
+
+            .xmas-hours__icon {
+                color: var(--gold);
+                font-size: 1rem;
+                margin-bottom: .3rem;
+            }
+
+            .xmas-hours__day--closed {
+                background: var(--gold);
+                border-color: var(--gold);
+            }
+
+            .xmas-hours__day--closed:hover { background: #d1b061; }
+
+            .xmas-hours__day--closed .xmas-hours__dow,
+            .xmas-hours__day--closed .xmas-hours__icon { color: #003a57; }
+
+            .xmas-hours__day--closed .xmas-hours__date { font-size: 1.35rem; color: #003a57; }
+            .xmas-hours__day--closed .xmas-hours__month { color: #1d4a63; }
+
+            .xmas-hours__day--closed .xmas-hours__time {
+                color: #003a57;
+                text-transform: uppercase;
+                letter-spacing: .08em;
+            }
+
+            .xmas-hours__sign-off {
+                font-family: var(--font-serif);
+                font-style: italic;
+                font-size: 1.3rem;
+                color: #f5ede2;
+                margin: 2.25rem 0 0;
+            }
+
+            .xmas-hours__sign-off i { color: var(--gold); margin: 0 .4rem; font-size: .9rem; }
+
+            @media (max-width: 900px) {
+                .xmas-hours { margin-left: var(--gutter); margin-right: var(--gutter); }
+                .xmas-hours__grid { grid-template-columns: repeat(4, 1fr); }
+            }
+
+            @media (max-width: 560px) {
+                .xmas-hours { padding: 2.5rem 1rem 2.25rem; }
+                .xmas-hours__grid { grid-template-columns: repeat(2, 1fr); }
+                .xmas-hours__day--closed { grid-column: span 2; }
+            }
+        </style>
+
+        <section class="xmas-hours reveal" id="christmas-hours" data-hide-after="2027-01-01">
+            <span class="xmas-hours__eyebrow">
+                <i class="fa-solid fa-snowflake" aria-hidden="true"></i>
+                Festive Season
+                <i class="fa-solid fa-snowflake" aria-hidden="true"></i>
+            </span>
+            <h2>Christmas Opening Hours</h2>
+        
+
+            <ul class="xmas-hours__grid">
+                <li class="xmas-hours__day">
+                    <span class="xmas-hours__dow">Sunday</span>
+                    <span class="xmas-hours__date">20</span>
+                    <span class="xmas-hours__month">December</span>
+                    <span class="xmas-hours__time">8am – 4pm</span>
+                </li>
+                <li class="xmas-hours__day">
+                    <span class="xmas-hours__dow">Monday</span>
+                    <span class="xmas-hours__date">21</span>
+                    <span class="xmas-hours__month">December</span>
+                    <span class="xmas-hours__time">8am – 7pm</span>
+                </li>
+                <li class="xmas-hours__day">
+                    <span class="xmas-hours__dow">Tuesday</span>
+                    <span class="xmas-hours__date">22</span>
+                    <span class="xmas-hours__month">December</span>
+                    <span class="xmas-hours__time">9am – 6pm</span>
+                </li>
+                <li class="xmas-hours__day">
+                    <span class="xmas-hours__dow">Wednesday</span>
+                    <span class="xmas-hours__date">23</span>
+                    <span class="xmas-hours__month">December</span>
+                    <span class="xmas-hours__time">8am – 7pm</span>
+                </li>
+                <li class="xmas-hours__day xmas-hours__day--closed">
+                    <i class="fa-solid fa-gift xmas-hours__icon" aria-hidden="true"></i>
+                    <span class="xmas-hours__dow">Thu – Tue</span>
+                    <span class="xmas-hours__date">24 – 29</span>
+                    <span class="xmas-hours__month">December</span>
+                    <span class="xmas-hours__time">Closed</span>
+                </li>
+                <li class="xmas-hours__day">
+                    <span class="xmas-hours__dow">Wednesday</span>
+                    <span class="xmas-hours__date">30</span>
+                    <span class="xmas-hours__month">December</span>
+                    <span class="xmas-hours__time">8am – 7pm</span>
+                </li>
+                <li class="xmas-hours__day">
+                    <i class="fa-solid fa-champagne-glasses xmas-hours__icon" aria-hidden="true"></i>
+                    <span class="xmas-hours__dow">New Year's Eve</span>
+                    <span class="xmas-hours__date">31</span>
+                    <span class="xmas-hours__month">December</span>
+                    <span class="xmas-hours__time">9am – 6pm</span>
+                </li>
+            </ul>
+
+            <p class="xmas-hours__sign-off">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                Merry Christmas from all at The Retreat
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+            </p>
+        </section>
+        <script>
+            (function () {
+                var el = document.getElementById('christmas-hours');
+                if (el && new Date() >= new Date(el.dataset.hideAfter)) el.remove();
+            })();
+        </script>
+
         <!-- ── FaceStim launch announcement ─────────────────────
          Remove or archive this section once the launch period passes.
     ──────────────────────────────────────────────────────── -->
